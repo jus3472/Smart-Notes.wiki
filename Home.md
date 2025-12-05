@@ -1,4 +1,4 @@
-# Checkpint 3
+# Checkpoint 3
 ---
 - Rendered AI output using Markdown formatting
 - Improved Login UI visibility
