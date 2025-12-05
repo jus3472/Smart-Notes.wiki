@@ -62,21 +62,29 @@ usage
 
 ### After (Helper Function)
 ```swift
-func stripMarkdown(_ text: String) -> String {
-    return text
-        .replacingOccurrences(of: "**", with: "")
-        .replacingOccurrences(of: "#", with: "")
-        .replacingOccurrences(of: "-", with: "")
+extension String {
+    func markdownToAttributed() -> AttributedString {
+        if let attributed = try? AttributedString(
+            markdown: self,
+            options: .init(interpretedSyntax: .inlineOnlyPreservingWhitespace)
+        ) {
+            return attributed
+        }
+        return AttributedString(self)
+    }
 }
 ```
 usage
 ```swift
-Text(stripMarkdown(summary))
+Text(summary.markdownToAttributed())
 ```
 
 ### Improvement
-- Removed raw Markdown symbols from the UI.
-- Displayed clean, readable content.
+- Markdown syntax is rendered as formatted text.
+- Headings, lists, and emphasis appear visually styled.
+- Preserves whitespace and inline formatting.
+- Provides a fallback for invalid Markdown input.
+
 
 ## 4. Refactored Edit / Save Button Logic
 
